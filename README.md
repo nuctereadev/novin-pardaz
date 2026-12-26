@@ -1,5 +1,9 @@
 # نوین‌پرداز (Novin Pardaz) — وب‌سایت شرکتی و استودیو طراحی وب
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-novinpardaz.dequa.ir-0e5a52?style=for-the-badge)](https://novinpardaz.dequa.ir/)
+
+**پیش‌نمایش زنده (Live Demo):** [https://novinpardaz.dequa.ir/](https://novinpardaz.dequa.ir/)
+
 وب‌سایت شرکتی و معرفی خدمات طراحی سایت و توسعه وب **نوین‌پرداز** (راست‌به‌چپ فارسی)، پیاده‌سازی‌شده با **Laravel 13** و **SQLite** همراه با پنل مدیریت کامل برای ویرایش تمام بخش‌ها و مدیریت پیام‌های تماس.
 
 ## امکانات
@@ -70,7 +74,7 @@ php artisan test
 - `APP_ENV`: `production`
 - `APP_DEBUG`: `false`
 - `APP_LOCALE`: `fa`
-- `APP_URL`: `https://your-project.vercel.app`
+- `APP_URL`: `https://novinpardaz.dequa.ir`
 - `APP_KEY`: خروجی `php artisan key:generate --show`
 - `ADMIN_EMAIL`: `admin@novinpardaz.ir`
 - `ADMIN_PASSWORD`: یک رمز عبور قوی حداقل ۱۲ کاراکتری
