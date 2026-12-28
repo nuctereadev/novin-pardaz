@@ -344,3 +344,29 @@
     });
   });
 })();
+
+/* پیشرفت مطالعه، دکمه بازگشت به بالا و سایه‌ی هدر */
+(function(){
+  "use strict";
+  var header = document.getElementById("header");
+  var bar = document.createElement("div");
+  bar.className = "scroll-progress"; bar.setAttribute("aria-hidden", "true");
+  bar.innerHTML = "<i></i>";
+  document.body.appendChild(bar);
+  var fill = bar.firstChild;
+  var topBtn = document.createElement("button");
+  topBtn.className = "to-top"; topBtn.type = "button";
+  topBtn.setAttribute("aria-label", "بازگشت به بالای صفحه");
+  topBtn.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 6-6 6 6"/></svg>';
+  document.body.appendChild(topBtn);
+  function onScroll(){
+    var y = window.scrollY || document.documentElement.scrollTop;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    fill.style.width = (h > 0 ? Math.min(100, (y / h) * 100) : 0) + "%";
+    if (header) header.classList.toggle("scrolled", y > 12);
+    topBtn.classList.toggle("show", y > 600);
+  }
+  topBtn.addEventListener("click", function(){ window.scrollTo({ top: 0, behavior: "smooth" }); });
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+})();

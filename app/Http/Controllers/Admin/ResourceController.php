@@ -4,18 +4,22 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
 
 class ResourceController extends Controller
 {
-    public function index(string $resource)
+    public function index(Request $request, string $resource)
     {
         $config = $this->config($resource);
         $model = $config['model'];
+        $search = trim((string) $request->query('q'));
 
-        $items = $model::orderBy($config['order'] ?? 'id')->paginate(20);
+        $items = $model::query()
+            ->when($search !== '', fn ($query) => $query->where($config['title_field'], 'like', '%'.$search.'%'))
+            ->orderBy($config['order'] ?? 'id')
+            ->paginate(20)
+            ->withQueryString();
 
-        return view('admin.resources.index', compact('config', 'resource', 'items'));
+        return view('admin.resources.index', compact('config', 'resource', 'items', 'search'));
     }
 
     public function create(string $resource)
@@ -81,6 +85,10 @@ class ResourceController extends Controller
         $data = [];
         foreach ($config['fields'] as $key => $field) {
             $type = $field['type'];
+
+            if ($type === 'select' && trim((string) $request->input($key)) === '') {
+                continue;
+            }
 
             $data[$key] = match ($type) {
                 'bool' => $request->boolean($key),

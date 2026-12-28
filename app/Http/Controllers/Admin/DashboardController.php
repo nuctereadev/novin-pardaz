@@ -10,7 +10,7 @@ class DashboardController extends Controller
     public function index()
     {
         return view('admin.dashboard', [
-            'messages' => ContactMessage::latest()->take(6)->get(),
+            'messages' => ContactMessage::latest()->take(8)->get(),
             'unread' => ContactMessage::where('is_read', false)->count(),
             'total' => ContactMessage::count(),
         ]);
